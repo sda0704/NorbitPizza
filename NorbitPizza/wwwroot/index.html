@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+        }
+    </style>
+    <title>NorbitPizza — Доставка за TRX/USDT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+   
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+
+        .modal.active {
+            display: flex !important;
+        }
+
+        .modal-content {
+            pointer-events: auto;
+        }
+    </style>
+    <style>
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .modal.active ~ .container,
+        .modal.active ~ header {
+            filter: blur(8px);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .glow-btn {
+            background: linear-gradient(45deg,#39ff14,#00ff88);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(57,255,20,0.5);
+            transition: 0.3s;
+        }
+
+            .glow-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 0 40px rgba(57,255,20,0.8);
+            }
+
+            .glow-btn.voice {
+                background: #000;
+                color: #39ff14;
+                border: 2px solid #39ff14;
+            }
+
+        .pay-btn {
+            background: #ffd700 !important;
+            color: #000 !important;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+            .modal.active {
+                display: flex;
+            }
+
+        .modal-content {
+            background: #111;
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid #39ff14;
+            box-shadow: 0 0 80px rgba(57,255,20,0.6);
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            text-align: center;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 3rem;
+            color: #39ff14;
+            cursor: pointer;
+        }
+
+        #wheel {
+            margin: 30px auto;
+            display: block;
+        }
+
+        #mic-btn {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #39ff14;
+            color: #000;
+            border: none;
+            font-size: 5rem;
+            cursor: pointer;
+            box-shadow: 0 0 50px #39ff14;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .coupon-input {
+            width: 100%;
+            padding: 15px;
+            background: #222;
+            border: 1px solid #39ff14;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+
+        .qr-image {
+            width: 240px;
+            height: 240px; 
+            border: 1px solid #39ff14;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="assets/1764199012312312337 (1) (1).png" alt="Norbit">
+            <h1>NorbitPizza</h1>
+        </div>
+        <div class="header-buttons">
+            <button onclick="openRoulette()" class="glow-btn">Crypto Roulette</button>
+            <button onclick="openVoice()" class="glow-btn voice">Voice Order</button>
+            <button onclick="openCart()" class="glow-btn pay-btn">Корзина (<span id="cart-count">0</span>)</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="filters">
+            <h3>Фильтры</h3>
+            <div class="filter-group">
+                <label><input type="radio" name="cat" value="all" checked> Все</label>
+                <label><input type="radio" name="cat" value="meat"> Мясные</label>
+                <label><input type="radio" name="cat" value="veg"> Вегетарианские</label>
+                <label><input type="radio" name="cat" value="spicy"> Острые</label>
+            </div>
+            <div class="filter-group">
+                <label><input type="radio" name="size" value="all" checked> Любой размер</label>
+                <label><input type="radio" name="size" value="30"> 30 см</label>
+                <label><input type="radio" name="size" value="40"> 40 см</label>
+            </div>
+        </aside>
+
+        <section class="menu" id="menu">
+            <div style="grid-column:1/-1;text-align:center;color:#39ff14;font-size:2rem;margin-top:100px;">
+                Norbit активирует телепорт пицц...
+            </div>
+        </section>
+    </div>
+
+    <div id="roulette-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('roulette-modal')">×</span>
+            <h2 style="background:linear-gradient(90deg,#39ff14,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                Crypto Combo Roulette
+            </h2>
+            <canvas id="wheel" width="400" height="400"></canvas>
+            <button onclick="spinWheel()" style="padding:15px 40px;background:#39ff14;color:#000;border:none;border-radius:50px;font-size:1.5rem;font-weight:900;">
+                Крутить за 1 TRX!
+            </button>
+            <p id="result" style="font-size:1.8rem;color:#ffd700;margin-top:20px;"></p>
+        </div>
+    </div>
+
+    <div id="voice-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('voice-modal')">×</span>
+            <img src="assets/1764197144 (1).png" width="180" style="filter:drop-shadow(0 0 40px #39ff14);animation:float 6s infinite;">
+            <h2 style="color:#39ff14;margin:30px 0;">Скажи, что хочешь!</h2>
+            <button id="mic-btn">🎙️</button>
+            <p id="voice-text" style="margin-top:30px;font-size:1.5rem;color:#ffd700;"></p>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cart-modal')">×</span>
+            <h2 style="color:#39ff14;text-align:center;">Твоя корзина</h2>
+            <div id="cart-items" style="margin:20px 0; max-height:50vh; overflow-y:auto;"></div>
+
+        </div>
+    </div>
+
+ 
+
+    <div id="pay-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('pay-modal')">×</span>
+            <h2 style="color:#39ff14;">Оплата заказа</h2>
+            <p style="font-size:2.5rem;color:#39ff14" id="pay-amount-trx"></p>
+            <p style="font-size:1.8rem;color:#aaa" id="pay-amount-usdt"></p>
+            <div style="display:flex;gap:30px;justify-content:center;margin:30px 0;">
+               
+                <div>
+                    <img src="assets/qrcod_8VsT.png" alt="TRX QR Code" class="qr-image">
+                    <p>TRX</p>
+                </div>
+                <div>
+                    <img src="assets/qrcod_8VsT.png" alt="USDT QR Code" class="qr-image">
+                    <p>USDT</p>
+                </div>
+            </div>
+            <p>Адрес: <code style="background:#222;padding:10px;border-radius:10px;">TYourRealTronWallet123456789</code></p>
+            <div style="margin:30px 0;">
+                <input type="text" id="delivery-address" placeholder="Улица, дом, квартира, подъезд, этаж"
+                       style="width:100%;padding:18px;background:#111;border:2px solid #39ff14;border-radius:20px;color:#fff;font-size:1.2rem;outline:none;">
+            </div>
+
+           
+            <div id="tip-container" style="display: none;">
+                <p style="margin:20px 0;color:#ffd700;font-weight:bold;">Оставь чаевые курьеру?</p>
+                <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+                    <button onclick="addTip(5)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+5 TRX</button>
+                    <button onclick="addTip(10)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+10 TRX</button>
+                    <button onclick="addTip(20)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+20 TRX 🔥</button>
+                    <button onclick="addTip(0)" style="background:#333;color:#aaa;">Без чаевых</button>
+                </div>
+            </div>
+
+            <div id="nft-drop" style="display: none;">
+                <div style="margin:40px 0;padding:20px;background:rgba(57,255,20,0.1);border:2px dashed #39ff14;border-radius:20px;">
+                    <p style="color:#39ff14;font-weight:bold;margin:0;">Оплатишь — получишь эксклюзивный NFT от Norbit!</p>
+                    <img src="assets/1764199012312312337 (1) (1).png" alt="NFT" style="width:120px;height:120px;margin:10px auto;display:block;border-radius:15px;">
+                    <p style="font-size:0.9rem;color:#aaa;">#069/420 — "First Tron Pizza"</p>
+                </div>
+            </div>
+
+            <button onclick="paid()" style="padding:20px 60px;background:#ffd700;color:#000;border:none;border-radius:50px;font-size:1.8rem;font-weight:900;">
+                Я оплатил!
+            </button>
+        </div>
+    </div>
+    <p style="text-align: right;color:darkgray;" >Developed by Serikov D. SE-43b <br /> Special for Norbit</p>
+    <script src="js/main.js" defer></script>
+    <script src="./js/payment.js" defer></script>
+</body>
+</html>

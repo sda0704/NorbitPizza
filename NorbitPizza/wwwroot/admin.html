@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>NorbitPizza — Админка</title>
+    <meta charset="utf-8">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+       
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            background: #000; 
+            color: #fff; 
+            font-family: 'Inter', sans-serif; 
+            -ms-overflow-style: none; 
+            scrollbar-width: none; 
+        }
+
+            body::-webkit-scrollbar {
+                display: none; 
+            }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            background: linear-gradient(90deg,#39ff14,#ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+       
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            color: #fff; 
+            font-family: 'Inter', sans-serif; 
+        }
+
+        th, td {
+            border: 1px solid #39ff14; 
+            padding: 12px;
+            text-align: left;
+            color: #fff; 
+        }
+
+        th {
+            background: #111; 
+        }
+
+        .status-new {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .status-delivered {
+            color: #39ff14;
+            font-weight: bold;
+        }
+
+        .items {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .admin-btn {
+            padding: 5px 10px;
+            margin: 0 2px; 
+            border: 1px solid #39ff14;
+            background-color: #000;
+            color: #39ff14;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+            .admin-btn:hover {
+                background-color: #39ff14;
+                color: #000;
+            }
+
+            .admin-btn.delete {
+                color: #ff3355;
+                border-color: #ff3355;
+            }
+
+                .admin-btn.delete:hover {
+                    background-color: #ff3355;
+                    color: #fff;
+                }
+
+        
+    </style>
+</head>
+<body>
+    <h1>NORBITPIZZA — ЗАКАЗЫ</h1>
+    <div>Всего: <b id="count">0</b> | Новых: <b id="new">0</b></div>
+    <table id="table">
+        <tr><th>ID</th><th>Дата/Время</th><th>Сумма</th><th>Адрес</th><th>Товары</th><th>Статус</th><th>Действия</th></tr>
+    </table>
+
+    <script>
+        
+        async function load() {
+            try {
+                const res = await fetch('/api/order');
+                if (!res.ok) {
+                    throw new Error(`Ошибка загрузки: ${res.status}`);
+                }
+                const orders = await res.json();
+                document.getElementById('count').textContent = orders.length;
+                document.getElementById('new').textContent = orders.filter(o => o.status === 'New').length;
+
+                const tbody = document.getElementById('table');
+               
+                tbody.innerHTML = '<tr><th>ID</th><th>Дата/Время</th><th>Сумма</th><th>Адрес</th><th>Товары</th><th>Статус</th><th>Действия</th></tr>';
+
+                orders.forEach(o => {
+                  
+                    const address = o.items && o.items.length > 0 ? o.items[0].address : '—';
+                    const items = o.items.map(i => `${i.pizzaName} (${i.priceTrx} TRX)`).join(', ');
+                    const tr = document.createElement('tr');
+                  
+                    tr.innerHTML = `
+                                <td>#${o.id}</td>
+                                <td>${new Date(o.createdAt).toLocaleString('ru')}</td> <!-- Отображение даты и времени -->
+                                <td>${o.totalTrx} TRX</td>
+                                <td>${address}</td>
+                                <td class="items">${items}</td>
+                                <td class="status-${o.status.toLowerCase()}">${o.status}</td>
+                                <td class="admin-actions">
+                                    <button class="admin-btn" onclick="markDelivered(${o.id})">Выполнен</button>
+                                    <button class="admin-btn delete" onclick="deleteOrder(${o.id})">Удалить</button>
+                                </td>
+                            `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                console.error("Ошибка при загрузке заказов:", e);
+                alert("Ошибка загрузки заказов: " + e.message);
+            }
+        }
+
+       
+        async function markDelivered(id) {
+            if (!confirm('Отметить заказ как выполненный?')) return;
+
+            try {
+                const res = await fetch(`/api/order/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'Delivered' })
+                });
+
+                if (res.ok) {
+                    load(); 
+                } else {
+                    const errorData = await res.json();
+                    alert('Ошибка: ' + (errorData.message || 'Неизвестная ошибка'));
+                }
+            } catch (e) {
+                console.error("Ошибка при обновлении статуса:", e);
+                alert("Ошибка сети при обновлении статуса.");
+            }
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('Точно удалить заказ?')) return;
+
+            try {
+                const res = await fetch(`/api/order/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    load(); 
+                } else {
+                    const errorData = await res.json();
+                    alert('Ошибка: ' + (errorData.message || 'Неизвестная ошибка'));
+                }
+            } catch (e) {
+                console.error("Ошибка при удалении заказа:", e);
+                alert("Ошибка сети при удалении заказа.");
+            }
+        }
+
+      
+        load();
+       
+        setInterval(load, 8000);
+    </script>
+</body>
+</html>
