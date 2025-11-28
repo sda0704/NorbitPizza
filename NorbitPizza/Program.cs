@@ -1,10 +1,10 @@
-using NorbitPizza.Data;
-using NorbitPizza.Models; // Добавьте этот using
-using Microsoft.EntityFrameworkCore; // <-- Добавьте эту строку
+п»їusing NorbitPizza.Data;
+using NorbitPizza.Models; // Р”РѕР±Р°РІСЊС‚Рµ СЌС‚РѕС‚ using
+using Microsoft.EntityFrameworkCore; // <-- Р”РѕР±Р°РІСЊС‚Рµ СЌС‚Сѓ СЃС‚СЂРѕРєСѓ
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ВАЖНО: эти две строчки должны быть!
+// Р’РђР–РќРћ: СЌС‚Рё РґРІРµ СЃС‚СЂРѕС‡РєРё РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ!
 builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite("Data Source=NorbitPizza.db"));
@@ -20,12 +20,12 @@ using (var scope = app.Services.CreateScope())
    
     var expectedPizzas = new List<Pizza>
     {
-        new Pizza { Id = 1, Name = "Маргарита", Description = "Томатный соус, моцарелла, базилик", PriceTrx = 28m, PriceUsdt = 6.72m, Category = "veg", Size = "30", ImageUrl = "/assets/margarita.jpg", IsSpicy = false },
-        new Pizza { Id = 2, Name = "Пепперони", Description = "Острая пепперони, томатный соус", PriceTrx = 38m, PriceUsdt = 9.12m, Category = "meat", Size = "40", ImageUrl = "/assets/peperoni.jpg", IsSpicy = true },
-        new Pizza { Id = 3, Name = "4 Сыра", Description = "Моцарелла, дор-блю, пармезан, чеддер", PriceTrx = 42m, PriceUsdt = 10.08m, Category = "veg", Size = "30", ImageUrl = "/assets/4cheese.jpeg", IsSpicy = false },
-                   new Pizza { Id = 4, Name = "Дьявольская", Description = "Халапеньо, чоризо, острый соус", PriceTrx = 45m, PriceUsdt = 10.80m, Category = "meat,spicy", Size = "40", ImageUrl = "/assets/veryhot.jpg", IsSpicy = true },
-        new Pizza { Id = 5, Name = "Гавайская", Description = "Курица, ананасы — спорно, но вкусно", PriceTrx = 40m, PriceUsdt = 9.60m, Category = "meat", Size = "40", ImageUrl = "/assets/gavai.jpg", IsSpicy = false },
-        new Pizza { Id = 6, Name = "Norbit Специальная", Description = "Всё и сразу + секретный инопланетный соус", PriceTrx = 66m, PriceUsdt = 15.84m, Category = "meat,spicy", Size = "40", ImageUrl = "/assets/special.jpg", IsSpicy = true }
+        new Pizza { Id = 1, Name = "РњР°СЂРіР°СЂРёС‚Р°", Description = "РўРѕРјР°С‚РЅС‹Р№ СЃРѕСѓСЃ, РјРѕС†Р°СЂРµР»Р»Р°, Р±Р°Р·РёР»РёРє", PriceTrx = 28m, PriceUsdt = 6.72m, Category = "veg", Size = "30", ImageUrl = "/assets/margarita.jpg", IsSpicy = false },
+        new Pizza { Id = 2, Name = "РџРµРїРїРµСЂРѕРЅРё", Description = "РћСЃС‚СЂР°СЏ РїРµРїРїРµСЂРѕРЅРё, С‚РѕРјР°С‚РЅС‹Р№ СЃРѕСѓСЃ", PriceTrx = 38m, PriceUsdt = 9.12m, Category = "meat", Size = "40", ImageUrl = "/assets/peperoni.jpg", IsSpicy = true },
+        new Pizza { Id = 3, Name = "4 РЎС‹СЂР°", Description = "РњРѕС†Р°СЂРµР»Р»Р°, РґРѕСЂ-Р±Р»СЋ, РїР°СЂРјРµР·Р°РЅ, С‡РµРґРґРµСЂ", PriceTrx = 42m, PriceUsdt = 10.08m, Category = "veg", Size = "30", ImageUrl = "/assets/4cheese.jpeg", IsSpicy = false },
+                   new Pizza { Id = 4, Name = "Р”СЊСЏРІРѕР»СЊСЃРєР°СЏ", Description = "РҐР°Р»Р°РїРµРЅСЊРѕ, С‡РѕСЂРёР·Рѕ, РѕСЃС‚СЂС‹Р№ СЃРѕСѓСЃ", PriceTrx = 45m, PriceUsdt = 10.80m, Category = "meat,spicy", Size = "40", ImageUrl = "/assets/veryhot.jpg", IsSpicy = true },
+        new Pizza { Id = 5, Name = "Р“Р°РІР°Р№СЃРєР°СЏ", Description = "РљСѓСЂРёС†Р°, Р°РЅР°РЅР°СЃС‹ вЂ” СЃРїРѕСЂРЅРѕ, РЅРѕ РІРєСѓСЃРЅРѕ", PriceTrx = 40m, PriceUsdt = 9.60m, Category = "meat", Size = "40", ImageUrl = "/assets/gavai.jpg", IsSpicy = false },
+        new Pizza { Id = 6, Name = "Norbit РЎРїРµС†РёР°Р»СЊРЅР°СЏ", Description = "Р’СЃС‘ Рё СЃСЂР°Р·Сѓ + СЃРµРєСЂРµС‚РЅС‹Р№ РёРЅРѕРїР»Р°РЅРµС‚РЅС‹Р№ СЃРѕСѓСЃ", PriceTrx = 66m, PriceUsdt = 15.84m, Category = "meat,spicy", Size = "40", ImageUrl = "/assets/special.jpg", IsSpicy = true }
     };
 
     bool updateNeeded = false;
@@ -68,11 +68,11 @@ using (var scope = app.Services.CreateScope())
     if (updateNeeded)
     {
         db.SaveChanges();
-        Console.WriteLine("Данные пиццы обновлены.");
+        Console.WriteLine("Р”Р°РЅРЅС‹Рµ РїРёС†С†С‹ РѕР±РЅРѕРІР»РµРЅС‹.");
     }
     else
     {
-        Console.WriteLine("Данные пиццы не изменились.");
+        Console.WriteLine("Р”Р°РЅРЅС‹Рµ РїРёС†С†С‹ РЅРµ РёР·РјРµРЅРёР»РёСЃСЊ.");
     }
    
 }
