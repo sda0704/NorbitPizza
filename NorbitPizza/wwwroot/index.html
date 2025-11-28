@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NorbitPizza — Доставка за TRX/USDT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
     <style>
         html, body {
             height: 100%;
@@ -13,27 +18,15 @@
         body {
             background: #000;
             color: #fff;
-        }
-    </style>
-    <title>NorbitPizza — Доставка за TRX/USDT</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-   
-    <style>
-        body {
             overflow-x: hidden;
         }
+    
+        
 
         .modal.active {
             display: flex !important;
         }
-
-        .modal-content {
-            pointer-events: auto;
-        }
-    </style>
-    <style>
+  
         body.modal-open {
             overflow: hidden;
         }
@@ -76,34 +69,6 @@
         .pay-btn {
             background: #ffd700 !important;
             color: #000 !important;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.95);
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            backdrop-filter: blur(10px);
-        }
-
-            .modal.active {
-                display: flex;
-            }
-
-        .modal-content {
-            background: #111;
-            padding: 40px;
-            border-radius: 30px;
-            border: 2px solid #39ff14;
-            box-shadow: 0 0 80px rgba(57,255,20,0.6);
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-            overflow: auto;
-            text-align: center;
         }
 
         .close {
@@ -152,7 +117,7 @@
 
         .qr-image {
             width: 240px;
-            height: 240px; 
+            height: 240px;
             border: 1px solid #39ff14;
             margin: 10px;
         }
@@ -212,7 +177,7 @@
     <div id="voice-modal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal('voice-modal')">×</span>
-            <img src="assets/1764197144 (1).png" width="180" style="filter:drop-shadow(0 0 40px #39ff14);animation:float 6s infinite;">
+            <img src="assets/1764199012312312337 (1) (1).png" width="180" style="filter:drop-shadow(0 0 40px #39ff14);animation:float 6s infinite;">
             <h2 style="color:#39ff14;margin:30px 0;">Скажи, что хочешь!</h2>
             <button id="mic-btn">🎙️</button>
             <p id="voice-text" style="margin-top:30px;font-size:1.5rem;color:#ffd700;"></p>
@@ -221,63 +186,63 @@
 
     <div id="cart-modal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('cart-modal')">×</span>
-            <h2 style="color:#39ff14;text-align:center;">Твоя корзина</h2>
-            <div id="cart-items" style="margin:20px 0; max-height:50vh; overflow-y:auto;"></div>
-
+            <div class="modal-content-inner">
+                <span class="close" onclick="closeModal('cart-modal')">×</span>
+                <h2 style="color:#39ff14;text-align:center;">Твоя корзина</h2>
+                <div id="cart-items" style="margin:20px 0;"></div>
+            </div>
         </div>
     </div>
 
- 
+
 
     <div id="pay-modal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('pay-modal')">×</span>
-            <h2 style="color:#39ff14;">Оплата заказа</h2>
-            <p style="font-size:2.5rem;color:#39ff14" id="pay-amount-trx"></p>
-            <p style="font-size:1.8rem;color:#aaa" id="pay-amount-usdt"></p>
-            <div style="display:flex;gap:30px;justify-content:center;margin:30px 0;">
-               
-                <div>
-                    <img src="assets/qrcod_8VsT.png" alt="TRX QR Code" class="qr-image">
-                    <p>TRX</p>
+            <div class="modal-content-inner">
+                <span class="close" onclick="closeModal('pay-modal')">×</span>
+                <h2 style="color:#39ff14;">Оплата заказа</h2>
+                <p style="font-size:2.5rem;color:#39ff14" id="pay-amount-trx"></p>
+                <p style="font-size:1.8rem;color:#aaa" id="pay-amount-usdt"></p>
+                <div style="display:flex;gap:30px;justify-content:center;margin:30px 0;">
+                    <div>
+                        <img src="assets/qrcod_8VsT.png" alt="TRX QR Code" class="qr-image">
+                        <p>TRX</p>
+                    </div>
+                    <div>
+                        <img src="assets/qrcod_8VsT.png" alt="USDT QR Code" class="qr-image">
+                        <p>USDT</p>
+                    </div>
                 </div>
-                <div>
-                    <img src="assets/qrcod_8VsT.png" alt="USDT QR Code" class="qr-image">
-                    <p>USDT</p>
+                <p>Адрес: <code style="background:#222;padding:10px;border-radius:10px;">TYourRealTronWallet123456789</code></p>
+                <div style="margin:30px 0;">
+                    <input type="text" id="delivery-address" placeholder="Улица, дом, квартира, подъезд, этаж"
+                           style="width:100%;padding:18px;background:#111;border:2px solid #39ff14;border-radius:20px;color:#fff;font-size:1.2rem;outline:none;">
                 </div>
-            </div>
-            <p>Адрес: <code style="background:#222;padding:10px;border-radius:10px;">TYourRealTronWallet123456789</code></p>
-            <div style="margin:30px 0;">
-                <input type="text" id="delivery-address" placeholder="Улица, дом, квартира, подъезд, этаж"
-                       style="width:100%;padding:18px;background:#111;border:2px solid #39ff14;border-radius:20px;color:#fff;font-size:1.2rem;outline:none;">
-            </div>
+                <div id="tip-container" style="display: none;">
+                    <p style="margin:20px 0;color:#ffd700;font-weight:bold;">Оставь чаевые курьеру?</p>
+                    <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+                        <button onclick="addTip(5)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+5 TRX</button>
+                        <button onclick="addTip(10)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+10 TRX</button>
+                        <button onclick="addTip(20)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+20 TRX 🔥</button>
+                        <button onclick="addTip(0)" style="background:#333;color:#aaa;">Без чаевых</button>
+                    </div>
+                </div>
+                <div id="nft-drop" style="display: none;">
+                    <div style="margin:40px 0;padding:20px;background:rgba(57,255,20,0.1);border:2px dashed #39ff14;border-radius:20px;">
+                        <p style="color:#39ff14;font-weight:bold;margin:0;">Оплатишь — получишь эксклюзивный NFT от Norbit!</p>
+                        <img src="assets/1764199012312312337 (1) (1).png" alt="NFT" style="width:120px;height:120px;margin:10px auto;display:block;border-radius:15px;">
+                        <p style="font-size:0.9rem;color:#aaa;">#069/420 — "First Tron Pizza"</p>
+                    </div>
+                </div>
+                <button onclick="paid()" style="padding:20px 60px;background:#ffd700;color:#000;border:none;border-radius:50px;font-size:1.8rem;font-weight:900;margin-bottom:30px;">
+                    Я оплатил!
+                </button>
+            </div> <!-- ← Закрытие modal-content-inner -->
+        </div> <!-- ← Закрытие modal-content -->
+    </div> <!-- ← Закрытие pay-modal -->
+    <!-- ВОТ СЮДА перемести строку с подписью разработчика! -->
+    <p style="text-align: right;color:darkgray;">Developed by Serikov D. SE-43b <br /> Special for Norbit</p>
 
-           
-            <div id="tip-container" style="display: none;">
-                <p style="margin:20px 0;color:#ffd700;font-weight:bold;">Оставь чаевые курьеру?</p>
-                <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
-                    <button onclick="addTip(5)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+5 TRX</button>
-                    <button onclick="addTip(10)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+10 TRX</button>
-                    <button onclick="addTip(20)" class="glow-btn" style="padding:12px 20px;font-size:1rem;">+20 TRX 🔥</button>
-                    <button onclick="addTip(0)" style="background:#333;color:#aaa;">Без чаевых</button>
-                </div>
-            </div>
-
-            <div id="nft-drop" style="display: none;">
-                <div style="margin:40px 0;padding:20px;background:rgba(57,255,20,0.1);border:2px dashed #39ff14;border-radius:20px;">
-                    <p style="color:#39ff14;font-weight:bold;margin:0;">Оплатишь — получишь эксклюзивный NFT от Norbit!</p>
-                    <img src="assets/1764199012312312337 (1) (1).png" alt="NFT" style="width:120px;height:120px;margin:10px auto;display:block;border-radius:15px;">
-                    <p style="font-size:0.9rem;color:#aaa;">#069/420 — "First Tron Pizza"</p>
-                </div>
-            </div>
-
-            <button onclick="paid()" style="padding:20px 60px;background:#ffd700;color:#000;border:none;border-radius:50px;font-size:1.8rem;font-weight:900;">
-                Я оплатил!
-            </button>
-        </div>
-    </div>
-    <p style="text-align: right;color:darkgray;" >Developed by Serikov D. SE-43b <br /> Special for Norbit</p>
     <script src="js/main.js" defer></script>
     <script src="./js/payment.js" defer></script>
 </body>
